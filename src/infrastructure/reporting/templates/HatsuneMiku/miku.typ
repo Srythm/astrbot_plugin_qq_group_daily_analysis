@@ -236,12 +236,11 @@
 }
 // 模板作者：shiitin
 #let footer(t,d) = {
-  frame(t,height:114*t.u,inset:0,fill:rgb("ebf7f6"),stroke:base.transparentize(70%),[
+  frame(t,inset:0,fill:rgb("ebf7f6"),stroke:base.transparentize(70%),[
     #block(inset:(x:31*t.u,y:21*t.u))[
-      #align(right,
+      #grid(columns:(1fr,auto),gutter:12*t.u,align:horizon,
+        copy(t,[#icon(t,"clock",size:14,color:muted)#h(6*t.u)Generated at #d.generated_at],size:14.4,fill:muted,font:"Outfit",lh:18/14.4),
         copy(t,[#icon(t,"cpu",size:14,color:muted)#h(6*t.u)Token usage: #text(weight:800)[#d.tokens.at(0)]#h(10*t.u)#text(fill:muted,size:12.8*t.u)[( P: #d.tokens.at(1) | C: #d.tokens.at(2) )]],size:14.4,font:"Outfit",lh:18/14.4))
-      #v(15*t.u)#line(length:100%,stroke:(paint:base.transparentize(70%),thickness:1*t.u,dash:"dashed"))#v(15*t.u)
-      #copy(t,[#icon(t,"clock",size:14,color:muted)#h(6*t.u)Generated at #d.generated_at],size:14.4,fill:muted,font:"Outfit",lh:18/14.4)
     ]
   ])
 }
