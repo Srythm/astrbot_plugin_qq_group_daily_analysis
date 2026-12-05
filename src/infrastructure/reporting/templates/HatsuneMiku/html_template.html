@@ -456,7 +456,7 @@
 
         .footer-top {
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end;
             align-items: center;
             border-bottom: 1px dashed rgba(57, 197, 187, 0.3);
             padding-bottom: 15px;
@@ -467,22 +467,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-        }
-
-        /* 字体颜色适配浅色背景 */
-        .footer-repo {
-            display: inline-flex;
-            align-items: center;
-            font-size: 0.95rem;
-            color: var(--text-main);
-            font-weight: bold;
-            line-height: normal;
-        }
-
-        .footer-repo a {
-            color: var(--miku-dark);
-            text-decoration: none;
-            font-family: var(--font-num);
         }
 
         .token-data {
@@ -498,14 +482,6 @@
             margin-left: 10px;
         }
 
-        .footer-author {
-            font-family: var(--font-main);
-            font-style: italic;
-            color: var(--miku-dark);
-            font-size: 0.95rem;
-            font-weight: bold;
-        }
-
         .footer-time {
             font-family: var(--font-num);
             font-size: 0.9rem;
@@ -517,7 +493,6 @@
         .miku-user-title-card,
         .miku-chat-quality,
         .miku-quote-wrap,
-        .footer-repo,
         .token-data {
             min-width: 0;
         }
@@ -525,8 +500,7 @@
         .card-common,
         .section-title-text,
         .stat-num,
-        .token-data,
-        .footer-repo a {
+        .token-data {
             overflow-wrap: anywhere;
         }
 
@@ -760,7 +734,6 @@
                 display: none;
             }
 
-            .footer-repo,
             .token-data {
                 width: 100%;
             }
@@ -867,7 +840,6 @@
             .miku-quote-wrap,
             .miku-quality-summary,
             .footer,
-            .footer-repo,
             .token-data {
                 min-width: 0 !important;
                 max-width: 100% !important;
@@ -888,7 +860,6 @@
             .miku-chat-quality,
             .miku-quote-wrap,
             .section-title-text,
-            .footer-repo a,
             .token-data {
                 overflow-wrap: anywhere;
                 word-break: break-word;
@@ -2338,13 +2309,9 @@
         </div>
         {% endif %}
 
+        {# 模板作者：shiitin #}
         <div class="footer">
             <div class="footer-top">
-                <div class="footer-repo">
-                    <svg viewBox="0 0 16 16" width="18" height="18" fill="var(--miku-dark)" style="margin-right: 10px; flex-shrink: 0;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-                    <a href="https://github.com/SXP-Simon/astrbot_plugin_qq_group_daily_analysis"
-                        target="_blank">SXP-Simon/astrbot_plugin_qq_group_daily_analysis</a>
-                </div>
                 <div class="token-data">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cpu" aria-hidden="true" class="lucide lucide-cpu" style="width: 14px; height: 14px; vertical-align: middle; margin-right: 4px; color: var(--text-sub);"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg>
                     Token usage: <span style="font-weight: 800;">{{total_tokens}}</span> <span class="token-sub">( P:
@@ -2355,10 +2322,6 @@
                 <div class="footer-time">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" aria-hidden="true" class="lucide lucide-clock" style="width: 14px; height: 14px; vertical-align: middle; margin-right: 4px; color: var(--text-sub);"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
                     Generated at {{current_datetime}}
-                </div>
-                <div class="footer-author">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" aria-hidden="true" class="lucide lucide-heart" style="width: 14px; height: 14px; vertical-align: middle; margin-right: 4px; color: #ff85a2;"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg>
-                    <a href="https://github.com/shiitin" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Template by shiitin</a>
                 </div>
             </div>
         </div>
